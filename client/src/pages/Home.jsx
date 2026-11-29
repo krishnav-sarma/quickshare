@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import QRScanner from '../components/QRScanner.jsx';
-import { parseRoomId } from '../lib/util.js';
+import { parseRoomId, API } from '../lib/util.js';
 
 const sans = "font-['Inter_Tight','Helvetica_Neue',Helvetica,Arial,sans-serif]";
 const tight = `${sans} font-bold tracking-[-0.045em] leading-[0.95]`;
@@ -22,7 +22,7 @@ export default function Home() {
 
   async function create() {
     setBusy(true); setErr('');
-    try { const r = await fetch('/api/rooms', { method: 'POST' }); const { id } = await r.json(); nav(`/r/${id}`); }
+    try { const r = await fetch(`${API}/api/rooms`, { method: 'POST' }); const { id } = await r.json(); nav(`/r/${id}`); }
     catch { setErr('Cannot reach server.'); setBusy(false); }
   }
   async function join(raw) {
@@ -30,7 +30,7 @@ export default function Home() {
     if (!id) return setErr('Enter a valid 12-character room code.');
     setErr('');
     try {
-      const r = await fetch(`/api/rooms/${id}`);
+      const r = await fetch(`${API}/api/rooms/${id}`);
       if (!r.ok) return setErr((await r.json()).error);
       nav(`/r/${id}`);
     } catch { setErr('Cannot reach server.'); }

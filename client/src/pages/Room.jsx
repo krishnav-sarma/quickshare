@@ -5,7 +5,7 @@ import {
   Copy, Check, Trash2, Download, FileText, FileImage, FileArchive,
   FileCode, File as FileIcon, Upload, Send, Eraser,
 } from "lucide-react";
-import { connect, copy, deviceName, fmtSize, fmtTime, uploadFile, MAX_MB } from "../lib/util.js";
+import { connect, copy, deviceName, fmtSize, fmtTime, uploadFile, MAX_MB, API } from "../lib/util.js";
 
 const sans = "font-['Inter_Tight','Helvetica_Neue',Helvetica,Arial,sans-serif]";
 const tight = `${sans} font-bold tracking-[-0.045em] leading-[0.95]`;
@@ -117,10 +117,10 @@ export default function Room() {
       setUploads((u) => u.filter((x) => x.key !== key));
     }
   }
-  const delFile = (fid) => fetch(`/api/rooms/${id}/files/${fid}`, { method: "DELETE" });
+  const delFile = (fid) => fetch(`${API}/api/rooms/${id}/files/${fid}`, { method: "DELETE" });
   async function closeRoom() {
     if (confirm("Close room and delete all shared content for everyone?")) {
-      await fetch(`/api/rooms/${id}`, { method: "DELETE" });
+      await fetch(`${API}/api/rooms/${id}`, { method: "DELETE" });
       nav("/");
     }
   }
@@ -284,7 +284,7 @@ export default function Room() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <a className={btnSmDark} href={`/api/rooms/${id}/files/${h.id}`} download>
+                  <a className={btnSmDark} href={`${API} /api/rooms/${id}/files/${h.id}`} download>
                     <Download size={12} /> download
                   </a>
                   <button

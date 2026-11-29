@@ -5,6 +5,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const multer = require('multer');
 const { Server } = require('socket.io');
+const ORIGIN = process.env.CORS_ORIGIN || '*';
 
 const PORT = process.env.PORT || 3001;
 const MAX = (Number(process.env.MAX_FILE_MB) || 10) * 1024 * 1024;
@@ -38,9 +39,16 @@ setInterval(() => {
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { maxHttpBufferSize: 1e6 });
+const io = new Server(server, { maxHttpBufferSize: 1e6, cors: { origin: ORIGIN } });
 
 app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.set('Access-Control-Allow-Origin', ORIGIN);
+  res.set('Access-Control-Allow-Methods', 'GET,POST,DELETE,OPTIONS');
+  res.set('Access-Control-Allow-Headers', 'Content-Type,x-device-name');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 app.use((req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); next(); });
 
 app.post('/api/rooms', (req, res) => {
