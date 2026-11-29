@@ -284,7 +284,7 @@ export default function Room() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <a className={btnSmDark} href={`${API} /api/rooms/${id}/files/${h.id}`} download>
+                  <a className={btnSmDark} href={`${API}/api/rooms/${id}/files/${h.id}`} download>
                     <Download size={12} /> download
                   </a>
                   <button

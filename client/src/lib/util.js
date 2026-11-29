@@ -1,5 +1,5 @@
 import { io } from 'socket.io-client';
-export const API = import.meta.env.VITE_API_URL || '';
+export const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 export const connect = () => io(API || undefined, { transports: ['websocket', 'polling'] });
 export const MAX_MB = 10;
 export const fmtSize = (b) => (b < 1024 ? `${b} B` : b < 1048576 ? `${(b / 1024).toFixed(1)} KB` : `${(b / 1048576).toFixed(1)} MB`);
